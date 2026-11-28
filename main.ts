@@ -1,10 +1,15 @@
-// DealBeacon — the hand-in program for the Black Friday deal finder entry.
+// DealBeacon v2 — the hand-in program for the Black Friday deal finder entry.
 //
 // What this entry is: a static site in app/ (index.html plus its own CSS and
-// JavaScript modules, no build step, no network loads) holding 36 Black Friday
-// deals the builder checked by hand on 27 November 2026, each with its store,
-// store link, sale price, usual price, discount and check time; and 3 or 4
-// screenshots of that site running in a browser, under screenshots/.
+// JavaScript modules, no build step, no network loads) holding the Black Friday
+// deals the builders checked by hand on 27-28 November 2026 — the 36 deals of
+// v1 (three headlines re-checked live on 28 Nov, eleven store links upgraded
+// from search pages to the verified product page) plus new deals found and
+// checked on 28 Nov — each with its store, store link, sale price, usual
+// price, discount, Deal Score and check time; and 3 or 4 screenshots of that
+// site running in a browser, under screenshots/. A Top 10 by Deal Score opens
+// the homepage, and a cross-store table shows the same product's price at
+// several stores so a shopper can see the best price first.
 //
 // What this program does, when the grader runs it with Node 22:
 //   1. copies app/ and screenshots/ from beside this file into the output

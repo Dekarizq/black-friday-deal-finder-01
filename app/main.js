@@ -1,13 +1,14 @@
-// DealBeacon: a static Black Friday deal finder. Deals live in data.js; nothing is fetched over the network.
+// DealBeacon v2: a static Black Friday deal finder. Deals live in data.js;
+// cross-store prices in compare.js; nothing is fetched over the network.
 // Routes: #/ (the list, filters carried in the hash query) and #/deal/<id> (one deal).
 // window.__shotReady is false while a page renders and true once it is on screen, so a screenshot
 // script knows when to capture.
 
 import { deals } from './data.js';
 import { dealPage, listPage, missingPage } from './views.js';
+import { dealScore, percentOff, saved } from './scores.js';
 
 const app = document.getElementById('app');
-const percentOff = (d) => Math.round((1 - d.price / d.was) * 100);
 
 const CATEGORIES = [...new Set(deals.map((d) => d.category))].sort();
 const STORES = [...new Set(deals.map((d) => d.store))].sort();
@@ -22,7 +23,7 @@ function readState() {
     cat: params.get('cat') || '',
     store: params.get('store') || '',
     min: Number(params.get('min') || 0),
-    sort: params.get('sort') || 'discount',
+    sort: params.get('sort') || 'score',
   };
 }
 
@@ -32,7 +33,7 @@ function writeState(state) {
   if (state.cat) params.set('cat', state.cat);
   if (state.store) params.set('store', state.store);
   if (state.min) params.set('min', String(state.min));
-  if (state.sort !== 'discount') params.set('sort', state.sort);
+  if (state.sort !== 'score') params.set('sort', state.sort);
   const qs = params.toString();
   history.replaceState(null, '', '#/' + (qs ? '?' + qs : ''));
 }
@@ -46,14 +47,14 @@ function applyFilters(state) {
     if (state.min && percentOff(d) < state.min) return false;
     return true;
   });
-  const d_saved = (d) => d.was - d.price;
   const sorts = {
+    score: (a, b) => dealScore(b) - dealScore(a) || percentOff(b) - percentOff(a),
     discount: (a, b) => percentOff(b) - percentOff(a),
-    saving: (a, b) => d_saved(b) - d_saved(a),
+    saving: (a, b) => saved(b) - saved(a),
     'price-low': (a, b) => a.price - b.price,
     'price-high': (a, b) => b.price - a.price,
   };
-  shown = shown.slice().sort(sorts[state.sort] || sorts.discount);
+  shown = shown.slice().sort(sorts[state.sort] || sorts.score);
   return shown;
 }
 

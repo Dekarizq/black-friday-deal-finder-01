@@ -90,3 +90,43 @@ a { color: #0b5fff; }
   .detail dl { grid-template-columns: 1fr; gap: 2px 0; }
   .detail dd { margin-bottom: 10px; }
 }
+
+/* DealBeacon v2: Top 10 board, score badges, category tiles, compare table. */
+.board { background: #101c2e; color: #fff; border-radius: 14px; padding: 18px 20px; margin: 0 0 14px; }
+.board h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: -0.3px; }
+.board p { margin: 0 0 12px; color: #c7d3e0; font-size: 14px; }
+.boardrow {
+  display: grid; grid-template-columns: 30px 1fr auto auto auto auto; gap: 12px; align-items: center;
+  padding: 9px 10px; border-top: 1px solid #26374e; color: #fff; text-decoration: none; font-size: 14px;
+}
+.boardrow:hover { background: #1d3350; border-radius: 8px; }
+.boardrow .rank { font-size: 20px; font-weight: 800; color: #ffd166; text-align: center; }
+.boardrow .btitle { font-weight: 700; line-height: 1.3; }
+.boardrow .btitle small { display: block; font-weight: 400; color: #c7d3e0; font-size: 12px; }
+.boardrow .bprice { font-weight: 800; white-space: nowrap; }
+.boardrow .bprice s { font-weight: 400; color: #9fb0c3; font-size: 12px; }
+.boardrow .boff { color: #ffd166; font-weight: 700; white-space: nowrap; font-size: 13px; }
+.boardrow .bscore { background: #ffd166; color: #101c2e; font-weight: 800; padding: 3px 9px; border-radius: 999px; font-size: 13px; white-space: nowrap; }
+.boardrow .verdict { font-size: 11px; padding: 4px 8px; white-space: nowrap; }
+.cardtop { display: flex; justify-content: space-between; align-items: flex-start; }
+.tile { width: 44px; height: 44px; border-radius: 10px; background: #eef4ff; color: #0b5fff; display: flex; align-items: center; justify-content: center; }
+.tile svg { width: 26px; height: 26px; }
+.score { background: #101c2e; color: #ffd166; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.score.big { font-size: 16px; padding: 6px 12px; }
+.compare { background: #fff; border: 1px solid #dde3ea; border-radius: 14px; padding: 20px 22px; margin: 18px 0; }
+.compare h2 { margin: 0 0 6px; font-size: 22px; }
+.compare p { margin: 0 0 12px; color: #4a5866; font-size: 14px; }
+.compare table, .detailtable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.compare th, .compare td, .detailtable td { border: 1px solid #dde3ea; padding: 9px 12px; text-align: left; vertical-align: top; }
+.compare th small { display: block; font-weight: 400; color: #6b7a89; font-size: 12px; }
+.compare td.best { background: #dcf5e5; }
+.detailtable { margin: 12px 0; }
+@media (max-width: 900px) {
+  .boardrow { grid-template-columns: 26px 1fr auto; }
+  .boardrow .boff, .boardrow .bscore, .boardrow .verdict { display: none; }
+}
+@media (max-width: 600px) {
+  .board { padding: 14px 14px; }
+  .boardrow { grid-template-columns: 24px 1fr auto; gap: 8px; font-size: 13px; }
+  .compare { padding: 14px 16px; overflow-x: auto; }
+}
